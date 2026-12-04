@@ -22,7 +22,8 @@
   var MOTIF = genre === "document"
     ? /^DOC-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}(-[2-9A-HJ-NP-Z]{4})?$/
     : /^GSG-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
-  // Même liste que le catalogue des documents d'EcoShop (types_documents).
+  // Même liste que le catalogue des documents d'EcoShop (types_documents) :
+  // la CI d'EcoShop échoue si un type du catalogue n'a pas son libellé ici.
   var TYPES = {
     fiche_scolarite: "Fiche de scolarité",
     certificat_scolarite: "Certificat de scolarité",
@@ -46,6 +47,7 @@
     attestation_travail: "Attestation de travail",
     certificat_travail: "Certificat de travail",
     attestation_salaire: "Attestation de salaire",
+    proces_verbal: "Procès-verbal de réunion",
   };
 
   function date(iso) {

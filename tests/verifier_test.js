@@ -1,5 +1,5 @@
 // Test de la page de vérification (assets/verifier.js), sans navigateur :
-// un faux DOM minimal et un faux fetch. Lancer : deno test tests/
+// un faux DOM minimal et un faux fetch. Lancer : deno test --allow-read tests/
 // Vérifie l'adresse appelée (fonction Edge pour les documents, base pour les
 // certificats) et le texte affiché pour chaque réponse.
 import { strictEqual as egal, ok } from "node:assert/strict";
@@ -55,6 +55,15 @@ Deno.test("document : fonction Edge en GET, sans en-tête (aucun échange CORS p
   ok(affiche.includes("Document authentique"));
   ok(affiche.includes("Fiche de scolarité"));
   ok(affiche.includes("ÉCOLE A"));
+});
+
+Deno.test("procès-verbal de réunion (EcoShop REG-250) : libellé affiché, pas le code du type", async () => {
+  const { affiche } = await charger({
+    recherche: "?code=DOC-2345-6789-ABCD-EFGH",
+    reponse: { status: 200, corps: { valide: true, type: "proces_verbal", etablissement: "ÉCOLE A", delivre_le: "2026-12-04T10:00:00Z" } },
+  });
+  ok(affiche.includes("Procès-verbal de réunion"));
+  ok(!affiche.includes("proces_verbal"));
 });
 
 Deno.test("document ancien (12 caractères) : titulaire et numéro affichés comme avant", async () => {
