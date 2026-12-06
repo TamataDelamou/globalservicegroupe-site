@@ -38,6 +38,7 @@
     tableau_honneur: "Tableau d'honneur",
     certificat_radiation: "Certificat de radiation (exeat)",
     attestation_parcours: "Attestation de parcours scolaire",
+    certificat_fidelite: "Certificat d'élève fidèle",
     recu: "Reçu",
     releve_compte: "Relevé de compte",
     attestation_paiement: "Attestation de paiement des frais",

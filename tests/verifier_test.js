@@ -66,6 +66,15 @@ Deno.test("procès-verbal de réunion (EcoShop REG-250) : libellé affiché, pas
   ok(!affiche.includes("proces_verbal"));
 });
 
+Deno.test("certificat d'élève fidèle (EcoShop REG-298) : libellé affiché, pas le code du type", async () => {
+  const { affiche } = await charger({
+    recherche: "?code=DOC-2345-6789-ABCD-EFGH",
+    reponse: { status: 200, corps: { valide: true, type: "certificat_fidelite", etablissement: "ÉCOLE A", delivre_le: "2026-12-06T10:00:00Z" } },
+  });
+  ok(affiche.includes("Certificat d'élève fidèle"));
+  ok(!affiche.includes("certificat_fidelite"));
+});
+
 Deno.test("document ancien (12 caractères) : titulaire et numéro affichés comme avant", async () => {
   const { appels, affiche } = await charger({
     recherche: "?code=doc-2345-6789-abcd",
